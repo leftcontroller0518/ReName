@@ -61,7 +61,9 @@ internal sealed class InlineRenameAdorner : Adorner
     {
         Rect rect = CalculateEditorRect();
         Editor.Measure(rect.Size);
-        return _itemView.RenderSize;
+        double w = double.IsFinite(_itemView.RenderSize.Width) ? Math.Max(0.0, _itemView.RenderSize.Width) : 0.0;
+        double h = double.IsFinite(_itemView.RenderSize.Height) ? Math.Max(0.0, _itemView.RenderSize.Height) : 0.0;
+        return new Size(w, h);
     }
 
     protected override Size ArrangeOverride(Size finalSize)
@@ -73,10 +75,15 @@ internal sealed class InlineRenameAdorner : Adorner
 
     private Rect CalculateEditorRect()
     {
-        double itemWidth = Math.Max(0.0, _itemView.RenderSize.Width);
-        double itemHeight = Math.Max(MinEditorHeight, _itemView.RenderSize.Height - MarginTop);
+        double rawWidth = _itemView.RenderSize.Width;
+        double rawHeight = _itemView.RenderSize.Height;
+        double itemWidth = double.IsFinite(rawWidth) ? Math.Max(0.0, rawWidth) : 0.0;
+        double itemHeight = double.IsFinite(rawHeight)
+            ? Math.Max(MinEditorHeight, rawHeight - MarginTop)
+            : MinEditorHeight;
 
-        double originX = Math.Max(2.0, _viewModel.LabelMargin.Left + 4.0);
+        double rawMarginLeft = _viewModel.LabelMargin.Left;
+        double originX = double.IsFinite(rawMarginLeft) ? Math.Max(2.0, rawMarginLeft + 4.0) : 4.0;
         double availableWidth = Math.Max(0.0, itemWidth - originX - 4.0);
         double width = Math.Clamp(Math.Max(availableWidth, MinEditorWidth), MinEditorWidth, MaxEditorWidth);
 

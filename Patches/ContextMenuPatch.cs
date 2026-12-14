@@ -22,23 +22,35 @@ internal static class ContextMenuPatch
     [HarmonyPrefix]
     public static void Prefix(TimelineItemView __instance)
     {
-        object? modeObj = ModeField?.GetValue(__instance);
-        if (modeObj?.ToString() != "ContextMenu")
+        try
         {
-            return;
-        }
+            object? modeObj = ModeField?.GetValue(__instance);
+            if (modeObj?.ToString() != "ContextMenu")
+            {
+                return;
+            }
 
-        ContextMenu? menu = __instance.BackgroundContextMenu;
-        if (menu == null)
+            ContextMenu? menu = __instance.BackgroundContextMenu;
+            if (menu == null || menu.ItemsSource != null)
+            {
+                return;
+            }
+
+            EnsureRenameMenuItem(menu);
+        }
+        catch
         {
-            return;
+            // コンテキストメニュー拡張失敗でタイムライン操作全体を中断させない
         }
-
-        EnsureRenameMenuItem(menu);
     }
 
     private static void EnsureRenameMenuItem(ContextMenu menu)
     {
+        if (menu.ItemsSource != null)
+        {
+            return;
+        }
+
         foreach (object? item in menu.Items)
         {
             if (item is FrameworkElement fe && Equals(fe.Tag, RenameMenuItemTag))
@@ -60,9 +72,20 @@ internal static class ContextMenuPatch
 
         renameItem.Click += (_, _) =>
         {
-            if (menu.PlacementTarget is TimelineItemView targetView)
+            try
             {
-                InlineRenameController.BeginRename(targetView);
+                if (menu.PlacementTarget is TimelineItemView targetView)
+                {
+                    InlineRenameController.BeginRename(targetView);
+                }
+            }
+            catch (System.Exception ex)
+            {
+                MessageBox.Show(
+                    $"名前の変更を開始できませんでした:\n{ex.Message}",
+                    "ReName Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
             }
         };
 

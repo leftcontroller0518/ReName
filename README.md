@@ -1,7 +1,7 @@
 # ReName
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![.NET: 10.0](https://img.shields.io/badge/.NET-10.0-blue.svg)](https://dotnet.microsoft.com/)
-[![YMM4](https://img.shields.io/badge/YMM4-v4.57.0.1-green.svg)](https://manjubox.net/ymm4/)
+[![.NET: 10 / 11](https://img.shields.io/badge/.NET-10.0%20%2F%2011.0-blue.svg)](https://dotnet.microsoft.com/)
+[![YMM4](https://img.shields.io/badge/YMM4-v4.47%2B-green.svg)](https://manjubox.net/ymm4/)
 [![Harmony](https://img.shields.io/badge/powered%20by-HarmonyLib-orange.svg)](https://github.com/pardeike/harmony)
 [![ちんちん](https://img.shields.io/github/downloads/leftcontroller0518/ReName/total)](https://github.com/leftcontroller0518/ReName/releases/latest)
 
@@ -81,7 +81,7 @@
      </PropertyGroup>
    </Project>
    ```
-2. .NET 10 SDK がインストールされた環境で下記コマンドを実行します：
+2. .NET 10 / 11 SDK がインストールされた環境で下記コマンドを実行します（`YMM4DirPath` の `YukkuriMovieMaker.runtimeconfig.json` に合わせて TFM が自動判定されます）：
    ```powershell
    dotnet build -c Release
    ```
@@ -94,7 +94,7 @@
 ```
 reName/
 ├── Directory.Build.props          # YMM4 インストールパス設定
-├── ReName.csproj                  # プロジェクト設定 (.NET 10-windows / WPF)
+├── ReName.csproj                  # プロジェクト設定 (.NET 10 / 11 自動判定 / WPF)
 ├── ReNamePlugin.cs                # プラグインエントリポイント (IPlugin 実装・Harmony 初期化)
 ├── Core/
 │   ├── CustomNameStore.cs         # アイテムごとのカスタム名管理・Undo/Redo コマンド
@@ -121,6 +121,15 @@ reName/
 ## ライセンス
 
 本プラグインは [MIT License](LICENSE) の下で公開されています。商用・非商用問わず、ライセンスの範囲内で自由にご利用いただけます。
+
+## 更新履歴
+
+- **v1.1.0**
+  - `.NET 10` / `.NET 11` 環境を自動判定するよう対応（`YukkuriMovieMaker.runtimeconfig.json` 参照）
+  - `Lib.Harmony` を `3.0.0-rc.10` へアップデートし、`PlatformTarget` を `x64` に設定
+  - タイムラインラベル・コンテキストメニュー・インライン編集・JSON シリアライズ周りの null / NaN / 例外ガードを強化し安定性を向上
+- **v1.0.0**
+  - 初回リリース
 
 ## コードについて
 - 制作には Claude、ChatGPT、Gemini などの AI アシスタントを活用しています。

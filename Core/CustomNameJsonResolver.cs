@@ -47,7 +47,7 @@ internal sealed class CustomNameJsonResolver : DefaultContractResolver
     {
         IList<JsonProperty> properties = base.CreateProperties(type, memberSerialization);
 
-        if (typeof(IItem).IsAssignableFrom(type))
+        if (typeof(IItem).IsAssignableFrom(type) && !properties.IsReadOnly)
         {
             bool exists = false;
             for (int i = 0; i < properties.Count; i++)

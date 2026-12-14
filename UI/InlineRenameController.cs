@@ -133,12 +133,26 @@ internal static class InlineRenameController
                 _ownerWindow.RemoveHandler(UIElement.PreviewMouseDownEvent, _windowMouseDownHandler);
             }
 
-            _adornerLayer.Remove(_adorner);
-
-            if (commit)
+            try
             {
-                CustomNameStore.SetCustomName(_viewModel.Item, resultText, _undoRedoManager);
-                _itemView.InvalidateVisual();
+                _adornerLayer.Remove(_adorner);
+            }
+            catch
+            {
+                // 既にツリーから切り離されている場合は無視
+            }
+
+            if (commit && _viewModel.Item != null)
+            {
+                try
+                {
+                    CustomNameStore.SetCustomName(_viewModel.Item, resultText, _undoRedoManager);
+                    _itemView.InvalidateVisual();
+                }
+                catch
+                {
+                    // アイテム破棄済み等での再描画エラーを抑制
+                }
             }
         }
 

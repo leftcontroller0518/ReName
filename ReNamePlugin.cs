@@ -21,11 +21,6 @@ public sealed class ReNamePlugin : IPlugin
     public PluginDetailsAttribute Details =>
         (PluginDetailsAttribute)Attribute.GetCustomAttribute(GetType(), typeof(PluginDetailsAttribute))!;
 
-    static ReNamePlugin()
-    {
-        InitializeOnce();
-    }
-
     public ReNamePlugin()
     {
         InitializeOnce();

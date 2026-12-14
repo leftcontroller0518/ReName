@@ -17,15 +17,22 @@ internal static class TimelineLabelPatch
     [HarmonyPostfix]
     public static void Postfix(TimelineItemViewModel __instance, string? propertyName)
     {
-        if (propertyName != "Label")
+        if (__instance?.Item == null || propertyName != "Label")
         {
             return;
         }
 
-        string? customName = CustomNameStore.GetCustomName(__instance.Item);
-        if (!string.IsNullOrEmpty(customName))
+        try
         {
-            LabelSetter?.Invoke(__instance, [customName]);
+            string? customName = CustomNameStore.GetCustomName(__instance.Item);
+            if (!string.IsNullOrEmpty(customName))
+            {
+                LabelSetter?.Invoke(__instance, [customName]);
+            }
+        }
+        catch
+        {
+            // ラベル反映失敗で描画全体を中断させない
         }
     }
 }
